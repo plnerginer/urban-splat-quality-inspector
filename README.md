@@ -24,7 +24,12 @@ Six training pairs and three held-out pairs from a single building. 139 training
 | src/feature_extraction.py | Compute image features |
 | src/train.py | Train and evaluate Random Forest |
 | src/inspection.py | Score held-out views and recommend next checks |
-| annotations/labels.example.json | Illustrative label schema, not actual research labels |
+| annotations/labels.json | Actual provisional pilot annotations |
+| annotations/labels.example.json | Illustrative label schema |
+| results/metrics.json | Recorded pilot metrics and held-out cell scores |
+| demo/ | Offline inspector and annotation review (companion upload) |
+| data/Rabobank/ | Original 15 paired views (companion upload) |
+| models/ | Fitted Random Forest (companion upload) |
 | demo/README.md | Notes on the separately distributed local HTML demo |
 
 ## Run locally
@@ -33,15 +38,19 @@ Install dependencies:
 
     python -m pip install -r requirements.txt
 
-Place authorized paired images in data/Rabobank/mesh and data/Rabobank/splat with matching file names. Provide your own reviewed annotations in annotations/labels.json using the example schema. The original images, labels, trained model and offline presentation are not included in this public repository.
+The original provisional labels and metrics are committed. Place the 15 authorized paired images in data/Rabobank/mesh and data/Rabobank/splat with matching file names. The original screenshots, fitted model and HTML demos are supplied in the companion upload package; if absent, they have not yet been uploaded. Review the labels independently before drawing research conclusions.
 
     python src/alignment.py data/Rabobank
     python src/train.py
 
-Outputs are written to the ignored outputs directory. Keep test annotations fixed and separate from training and tuning. The split Python pipeline is a reference implementation of the pilot; verify library versions and numerical reproducibility in your local environment.
+Outputs are written to the ignored outputs directory. Use the supplied pinned package versions where available; the pilot used Python 3.13. Keep test annotations fixed and separate from training and tuning. The split Python pipeline is a reference implementation of the pilot; verify numerical reproducibility in your local environment.
 
 ## Research scope
 
 This prototype detects suspicious image-space differences; it cannot establish physical reflection causes, repair 3D geometry, or distinguish all rendering and LOD effects. The current controller is deterministic, not an autonomous AI agent. A future agent could call inspection tools, request more viewpoints, select refinement approaches and verify their results.
 
 Developed as an AI-assisted research prototype. Code and provisional annotation assistance should be distinguished from independently validated experimental findings.
+
+## Using the demo
+
+After the companion files are uploaded, download `demo/index.html` and open it locally in a browser. Use `demo/annotation.html` to review the existing grid labels; export any changes and retrain separately. The `models/model.joblib` artifact is for the pinned Python environment; only load trusted joblib files. The features and scores are image-space evidence, not ground-truth 3D geometry.
