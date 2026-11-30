@@ -1,0 +1,14 @@
+{
+  "train": {
+    "001": {
+      "positive": "B2 C2",
+      "negative": "A1 A2"
+    }
+  },
+  "test": {
+    "002": {
+      "positive": "D4",
+      "negative": "A1"
+    }
+  }
+}
