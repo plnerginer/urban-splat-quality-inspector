@@ -1,14 +1,8 @@
-data/
 outputs/
-annotations/labels.json
 annotations/labels_reviewed.json
-*.joblib
-*.png
-*.jpg
-*.jpeg
-*.webp
-*.zip
-*.html
 .env*
 __pycache__/
 .venv/
+.DS_Store
+# Published pilot dataset, model, baseline labels and demos are intentional.
+# Keep any new, unapproved research data outside these paths.
