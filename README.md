@@ -27,9 +27,10 @@ Six training pairs and three held-out pairs from a single building. 139 training
 | annotations/labels.json | Actual provisional pilot annotations |
 | annotations/labels.example.json | Illustrative label schema |
 | results/metrics.json | Recorded pilot metrics and held-out cell scores |
-| demo/ | Offline inspector and annotation review (companion upload) |
-| data/Rabobank/ | Original 15 paired views (companion upload) |
-| models/ | Fitted Random Forest (companion upload) |
+| demo/ | Self-contained inspector and annotation review |
+| mesh/ and splat/ | Original 15 paired views |
+| models/model.joblib | Fitted Random Forest |
+| results/features.csv | Extracted training and test features |
 | demo/README.md | Notes on the separately distributed local HTML demo |
 
 ## Run locally
@@ -38,9 +39,9 @@ Install dependencies:
 
     python -m pip install -r requirements.txt
 
-The original provisional labels and metrics are committed. Place the 15 authorized paired images in data/Rabobank/mesh and data/Rabobank/splat with matching file names. The original screenshots, fitted model and HTML demos are supplied in the companion upload package; if absent, they have not yet been uploaded. Review the labels independently before drawing research conclusions.
+The 15 mesh and 15 splat screenshots, provisional labels, fitted model, features and metrics are included in this repository. Run the following commands from the repository root. Review the labels independently before drawing research conclusions.
 
-    python src/alignment.py data/Rabobank
+    python src/alignment.py .
     python src/train.py
 
 Outputs are written to the ignored outputs directory. Use the supplied pinned package versions where available; the pilot used Python 3.13. Keep test annotations fixed and separate from training and tuning. The split Python pipeline is a reference implementation of the pilot; verify numerical reproducibility in your local environment.
@@ -53,4 +54,4 @@ Developed as an AI-assisted research prototype. Code and provisional annotation 
 
 ## Using the demo
 
-After the companion files are uploaded, download `demo/index.html` and open it locally in a browser. Use `demo/annotation.html` to review the existing grid labels; export any changes and retrain separately. The `models/model.joblib` artifact is for the pinned Python environment; only load trusted joblib files. The features and scores are image-space evidence, not ground-truth 3D geometry.
+Download [the inspector](demo/index.html) and open it locally in a browser. Use [the annotation review tool](demo/annotation.html) to review the existing grid labels; export any changes and retrain separately. The `models/model.joblib` artifact is for the pinned Python environment; only load trusted joblib files. The features and scores are image-space evidence, not ground-truth 3D geometry.
