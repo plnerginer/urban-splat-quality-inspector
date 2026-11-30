@@ -1,0 +1,14 @@
+data/
+outputs/
+annotations/labels.json
+annotations/labels_reviewed.json
+*.joblib
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.zip
+*.html
+.env*
+__pycache__/
+.venv/
